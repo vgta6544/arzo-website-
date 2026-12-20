@@ -79,7 +79,7 @@ export function AuraHeroCarousel({
         setPaused(false);
         setPointer({ x: 0, y: 0 });
       }}
-      aria-label="AURA luxury handbag showcase"
+      aria-label="ALPHA CARRY luxury bag showcase"
       className="relative w-full h-[100svh] min-h-[660px] max-h-[960px] overflow-hidden bg-[#0D213D]"
     >
       {/* Full-Screen Midnight Blue & White 3D Boutique Canvas */}

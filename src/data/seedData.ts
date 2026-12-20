@@ -149,7 +149,7 @@ export const INITIAL_BANNERS: Banner[] = [
 ];
 
 export const DEFAULT_STORE_SETTINGS: StoreSettings = {
-  storeName: 'ARZO',
+  storeName: 'ALPHA CARRY',
   tagline: 'Minimalist crossbody slings and multi-pocket shoulder bags for everyday carry.',
   supportEmail: 'arzo123@gmail.com',
   supportPhone: '+92 323 2780369',

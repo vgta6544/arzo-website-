@@ -12,6 +12,7 @@ import {
   useReducedMotion,
   useSpring,
 } from 'framer-motion';
+import { BRAND_LOGO_URL, BRAND_NAME } from '../../data/auraCatalog';
 
 export const AURA_EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -38,13 +39,25 @@ export function AuraPreloader({ onComplete }: { onComplete: () => void }) {
           className="fixed inset-0 z-[90] flex flex-col items-center justify-center bg-[#0B1F3A] pointer-events-none"
           aria-hidden="true"
         >
-          <motion.p
-            initial={{ opacity: 0, y: 14, letterSpacing: '0.45em' }}
-            animate={{ opacity: 1, y: 0, letterSpacing: '0.32em' }}
-            transition={{ duration: 0.65, ease: AURA_EASE }}
-            className="font-display text-4xl sm:text-5xl font-medium text-white pl-[0.32em]"
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.55, ease: AURA_EASE }}
+            className="w-16 h-16 rounded-full bg-white overflow-hidden border border-white/30 shadow-xl mb-4"
           >
-            AURA
+            <img
+              src={BRAND_LOGO_URL}
+              alt="ALPHA CARRY logo"
+              className="w-full h-full object-cover scale-[1.26]"
+            />
+          </motion.div>
+          <motion.p
+            initial={{ opacity: 0, y: 14, letterSpacing: '0.35em' }}
+            animate={{ opacity: 1, y: 0, letterSpacing: '0.24em' }}
+            transition={{ duration: 0.65, ease: AURA_EASE }}
+            className="font-display text-3xl sm:text-4xl font-medium text-white pl-[0.24em] text-center"
+          >
+            {BRAND_NAME}
           </motion.p>
           <div className="mt-5 w-32 h-px bg-white/18 overflow-hidden">
             <motion.div

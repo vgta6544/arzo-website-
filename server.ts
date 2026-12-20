@@ -423,7 +423,7 @@ async function startServer(): Promise<void> {
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`AURA boutique server running on http://0.0.0.0:${PORT}`);
+    console.log(`ALPHA CARRY boutique server running on http://0.0.0.0:${PORT}`);
   });
 }
 

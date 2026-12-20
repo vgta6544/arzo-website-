@@ -10,7 +10,12 @@ import {
   User as UserIcon,
   X,
 } from 'lucide-react';
-import { AURA_CONTACT_PHONE, AURA_CONTACT_TEL } from '../../data/auraCatalog';
+import {
+  AURA_CONTACT_PHONE,
+  AURA_CONTACT_TEL,
+  BRAND_LOGO_URL,
+  BRAND_NAME,
+} from '../../data/auraCatalog';
 import type { AuraCollection, AuraCollectionSlug } from '../../types/aura';
 import { AURA_EASE, AuraRippleButton } from './AuraMotion';
 
@@ -163,9 +168,9 @@ export function AuraNavbar({
                           ) : (
                             <span
                               aria-hidden="true"
-                              className="w-10 h-12 shrink-0 bg-[#E3ECF7] border border-[#1D4F91]/25 flex items-center justify-center font-display text-base text-[#1D4F91]"
+                              className="w-10 h-12 shrink-0 bg-[#E3ECF7] border border-[#1D4F91]/25 flex items-center justify-center font-display text-sm tracking-wider text-[#1D4F91]"
                             >
-                              A
+                              AC
                             </span>
                           )}
                           <div className="min-w-0">
@@ -185,18 +190,33 @@ export function AuraNavbar({
             </nav>
           </div>
 
-          {/* Center Zone: Large Serif AURA Logo */}
+          {/* Center Zone: Circular Logo Emblem + ALPHA CARRY Brand Wordmark */}
           <button
             type="button"
             onClick={() => onNavigateSection('hero')}
-            aria-label="AURA home"
-            className={`font-display font-medium text-white whitespace-nowrap shrink-0 transition-all duration-500 cursor-pointer ${
-              scrolled
-                ? 'text-2xl sm:text-[28px] tracking-[0.26em] pl-[0.26em]'
-                : 'text-[26px] sm:text-[34px] tracking-[0.3em] pl-[0.3em]'
-            }`}
+            aria-label="ALPHA CARRY home"
+            className="inline-flex items-center gap-2.5 sm:gap-3 whitespace-nowrap shrink-0 cursor-pointer group"
           >
-            AURA
+            <span
+              className={`rounded-full bg-white overflow-hidden border border-white/30 shadow-sm shrink-0 transition-all duration-500 ${
+                scrolled ? 'w-8 h-8 sm:w-9 sm:h-9' : 'w-9 h-9 sm:w-10 sm:h-10'
+              }`}
+            >
+              <img
+                src={BRAND_LOGO_URL}
+                alt="ALPHA CARRY emblem"
+                className="w-full h-full object-cover scale-[1.26]"
+              />
+            </span>
+            <span
+              className={`font-display font-medium text-white transition-all duration-500 group-hover:text-[#9EC4F0] ${
+                scrolled
+                  ? 'text-lg sm:text-[22px] tracking-[0.2em]'
+                  : 'text-xl sm:text-[26px] tracking-[0.22em]'
+              }`}
+            >
+              {BRAND_NAME}
+            </span>
           </button>
 
           {/* Right Zone: Admin, Log in, Sapphire Add to Cart CTA, Search, Cart Bag */}
@@ -281,9 +301,18 @@ export function AuraNavbar({
             >
               <div>
                 <div className="flex items-center justify-between pb-6 border-b border-white/14">
-                  <span className="font-display text-2xl tracking-[0.28em] text-white">
-                    AURA
-                  </span>
+                  <div className="flex items-center gap-2.5">
+                    <span className="w-9 h-9 rounded-full bg-white overflow-hidden border border-white/25 shrink-0">
+                      <img
+                        src={BRAND_LOGO_URL}
+                        alt="ALPHA CARRY emblem"
+                        className="w-full h-full object-cover scale-[1.26]"
+                      />
+                    </span>
+                    <span className="font-display text-xl tracking-[0.2em] text-white">
+                      {BRAND_NAME}
+                    </span>
+                  </div>
                   <button
                     type="button"
                     onClick={() => setMobileMenuOpen(false)}

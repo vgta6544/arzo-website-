@@ -20,7 +20,6 @@ import {
   Mail,
   Package,
   RefreshCw,
-  ShieldCheck,
   ShoppingBag,
   Trash2,
   Upload,
@@ -33,6 +32,7 @@ import {
   setupLocalAdmin,
   type LocalAdminStatus,
 } from '../../lib/adminAuth';
+import { BRAND_LOGO_URL, BRAND_NAME } from '../../data/auraCatalog';
 import { BOOTSTRAP_ADMIN_EMAIL, fetchAdminData } from '../../lib/storeService';
 import type {
   AuraCollection,
@@ -249,7 +249,7 @@ export function AuraAdminPanel({
       const converted = await Promise.all(
         valid.slice(0, 8).map(async (file, idx) => ({
           src: await readImageAsDataUrl(file),
-          alt: `${draftName || 'AURA Bag'} angle ${draftImages.length + idx + 1}`,
+          alt: `${draftName || `${BRAND_NAME} Bag`} angle ${draftImages.length + idx + 1}`,
           label: `Angle ${draftImages.length + idx + 1}`,
         }))
       );
@@ -288,7 +288,7 @@ export function AuraAdminPanel({
     e.preventDefault();
     if (draftImages.length === 0) return;
     const colObj = collections.find((c) => c.slug === draftCollection);
-    const cleanName = draftName.trim() || `AURA Handbag #${products.length + 1}`;
+    const cleanName = draftName.trim() || `${BRAND_NAME} Bag #${products.length + 1}`;
     const priceNum = Number(draftPrice);
     const compareNum = Number(draftComparePrice);
 
@@ -366,15 +366,19 @@ export function AuraAdminPanel({
             {/* Top Midnight-Blue Header */}
             <div className="px-6 sm:px-8 py-5 bg-[#0B1F3A] text-white flex items-center justify-between border-b border-white/12 shrink-0">
               <div className="flex items-center gap-3">
-                <span className="w-9 h-9 rounded-full bg-[#1D4F91] border border-white/20 flex items-center justify-center">
-                  <ShieldCheck className="w-4 h-4 text-[#DCE8F6]" />
+                <span className="w-10 h-10 rounded-full bg-white overflow-hidden border border-white/25 flex items-center justify-center shrink-0">
+                  <img
+                    src={BRAND_LOGO_URL}
+                    alt="ALPHA CARRY emblem"
+                    className="w-full h-full object-cover scale-[1.26]"
+                  />
                 </span>
                 <div>
                   <h2
                     id="aura-admin-heading"
                     className="font-display text-2xl font-medium tracking-[0.06em] text-white leading-none"
                   >
-                    AURA Admin Panel
+                    {BRAND_NAME} Admin
                   </h2>
                   <p className="mt-1 text-[11px] uppercase tracking-[0.18em] text-[#9EC4F0]">
                     {isAdmin

@@ -1,7 +1,12 @@
 import { useState, type FormEvent } from 'react';
 import { motion } from 'framer-motion';
 import { Check, Instagram, Mail, Phone, Share2 } from 'lucide-react';
-import { AURA_CONTACT_PHONE, AURA_CONTACT_TEL } from '../../data/auraCatalog';
+import {
+  AURA_CONTACT_PHONE,
+  AURA_CONTACT_TEL,
+  BRAND_LOGO_URL,
+  BRAND_NAME,
+} from '../../data/auraCatalog';
 import { subscribeNewsletter } from '../../lib/storeService';
 import type { AuraCollectionSlug } from '../../types/aura';
 import { validateAuraEmail } from '../../utils/auraStore';
@@ -37,7 +42,7 @@ export function AuraFooter({
       // Allow graceful confirmation if Firestore rules/network block anonymous writes offline
     }
     setStatus('success');
-    setMessage('Thank you for joining the AURA private list.');
+    setMessage('Thank you for joining the ALPHA CARRY private list.');
     setEmail('');
   };
 
@@ -53,11 +58,20 @@ export function AuraFooter({
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-10">
           {/* Brand & Social */}
           <div className="md:col-span-4">
-            <p className="font-display text-3xl sm:text-4xl font-medium tracking-[0.28em] text-white">
-              AURA
-            </p>
+            <div className="flex items-center gap-3.5">
+              <span className="w-12 h-12 rounded-full bg-white overflow-hidden border border-white/30 shadow-md shrink-0">
+                <img
+                  src={BRAND_LOGO_URL}
+                  alt="ALPHA CARRY emblem"
+                  className="w-full h-full object-cover scale-[1.26]"
+                />
+              </span>
+              <p className="font-display text-2xl sm:text-3xl font-medium tracking-[0.2em] text-white">
+                {BRAND_NAME}
+              </p>
+            </div>
             <p className="mt-4 text-sm font-light text-[#C6DAF2] leading-relaxed max-w-xs">
-              A luxury leather goods house devoted to sculpted handbags, brushed-silver hardware, and midnight-blue serenity.
+              A luxury leather goods house devoted to sculpted handbags, everyday slings, and midnight-blue serenity.
             </p>
             <div className="mt-4">
               <a
@@ -70,9 +84,9 @@ export function AuraFooter({
             </div>
             <div className="mt-5 flex items-center gap-3">
               {[
-                { label: 'AURA on Instagram', icon: Instagram },
-                { label: 'Contact AURA Atelier', icon: Mail },
-                { label: 'Share AURA', icon: Share2 },
+                { label: 'ALPHA CARRY on Instagram', icon: Instagram },
+                { label: 'Contact ALPHA CARRY', icon: Mail },
+                { label: 'Share ALPHA CARRY', icon: Share2 },
               ].map((social) => {
                 const Icon = social.icon;
                 return (
@@ -256,7 +270,7 @@ export function AuraFooter({
 
         {/* Bottom Copyright & Payment Badges */}
         <div className="mt-14 pt-6 border-t border-white/14 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#A9C2DE]">
-          <p>&copy; {new Date().getFullYear()} AURA. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} {BRAND_NAME}. All rights reserved.</p>
           <div className="flex flex-wrap items-center gap-2 text-[10px] tracking-[0.12em] uppercase text-[#DCE8F6]">
             {['Visa', 'Mastercard', 'Amex', 'Apple Pay'].map((method) => (
               <span

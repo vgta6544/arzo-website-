@@ -5,6 +5,11 @@ import type {
   AuraUspItem,
 } from '../types/aura';
 
+export const BRAND_NAME = 'ALPHA CARRY';
+export const BRAND_LOGO_URL =
+  '/assets/aistudio/9da26fc3-02db-4d61-bced-3cc694664dd9_b7715b56.jpg';
+export const BRAND_WORDMARK_URL =
+  '/assets/aistudio/84e37826-9a73-496d-b18c-30839d7026f6_d7e3537b.jpg';
 export const AURA_CONTACT_PHONE = '+92 323 2780369';
 export const AURA_CONTACT_TEL = 'tel:+923232780369';
 

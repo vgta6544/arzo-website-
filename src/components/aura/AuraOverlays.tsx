@@ -12,6 +12,7 @@ import {
   Trash2,
   X,
 } from 'lucide-react';
+import { BRAND_NAME, BRAND_WORDMARK_URL } from '../../data/auraCatalog';
 import type { AuraCartItem, AuraProduct } from '../../types/aura';
 import {
   calculateAuraCartTotals,
@@ -287,7 +288,7 @@ export function AuraCartDrawer({
   const totals = calculateAuraCartTotals(items);
 
   const handleCheckout = () => {
-    const code = `AURA-${Math.floor(10000 + Math.random() * 90000)}`;
+    const code = `AC-${Math.floor(10000 + Math.random() * 90000)}`;
     setOrderPlacedRef(code);
     onClearCart();
   };
@@ -636,9 +637,11 @@ export function AuraLoginModal({
             </button>
 
             <div className="text-center">
-              <p className="font-display text-3xl tracking-[0.26em] text-[#0B1F3A]">
-                AURA
-              </p>
+              <img
+                src={BRAND_WORDMARK_URL}
+                alt={BRAND_NAME}
+                className="h-12 w-auto mx-auto object-contain mix-blend-multiply"
+              />
               <h2
                 id="aura-login-title"
                 className="mt-3 font-display text-2xl font-medium text-[#0B1F3A]"
